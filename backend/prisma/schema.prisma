@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Journey {
+  id            String   @id
+  startedAt     DateTime
+  endedAt       DateTime
+  startLat      Float
+  startLng      Float
+  endLat        Float
+  endLng        Float
+  distanceM     Float
+  durationS     Int
+  maxSpeedKmh   Float
+  avgSpeedKmh   Float
+  isWork        Boolean  @default(false)
+  note          String?
+  points        Json
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([startedAt])
+  @@index([isWork, startedAt])
+}

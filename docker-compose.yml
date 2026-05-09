@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tracker
+      POSTGRES_PASSWORD: tracker
+      POSTGRES_DB: tracker
+    ports:
+      - "5432:5432"
+    volumes:
+      - tracker_db:/var/lib/postgresql/data
+
+  api:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgresql://tracker:tracker@db:5432/tracker?schema=public
+      API_TOKEN: ${API_TOKEN:-replace-me}
+      PORT: 3000
+    ports:
+      - "3000:3000"
+
+volumes:
+  tracker_db:
